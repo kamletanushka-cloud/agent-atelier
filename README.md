@@ -1,39 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎨 Agent Atelier — One Brief. A Whole Creative Crew.
 
-## Getting Started
+Agent Atelier is a LangGraph multi-agent creative studio. Give it one creative brief and a visible AI crew turns it into a production-ready plan.
 
-First, run the development server:
+A Planner breaks the brief into tasks. Researcher, Scriptwriter, Visual Director and Producer agents then work in parallel. A Judge scores the result out of 10 and automatically sends it back for one revision round if the score is below 8.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🌐 Live Demo
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[Open Agent Atelier](https://agent-atelier-alpha.vercel.app)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ✨ Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- LangGraph StateGraph with shared typed state
+- Planner agent that breaks a brief into specialist tasks
+- Four parallel worker agents:
+  - Researcher
+  - Scriptwriter
+  - Visual Director
+  - Producer
+- Judge agent with structured JSON scoring
+- Conditional revision loop when the Judge score is below 8
+- Simulated Producer failure with safe fallback handling
+- Visible agent cards with waiting, working, finished and fallback states
+- Run timeline showing every graph event
+- Final production brief with copy and export actions
+- Specialist output sections for every agent
+- Saved run archive in browser localStorage
+- Sample briefs for skincare, café launch and portfolio film campaigns
+- Editorial atelier interface with ivory paper, burgundy, antique gold and sage
 
-## Learn More
+## 🧠 LangGraph Architecture
 
-To learn more about Next.js, take a look at the following resources:
+START
+  → Planner
+  → Researcher ┐
+  → Scriptwriter ├─ parallel workers
+  → Visual Director ┤
+  → Producer ┘
+  → Judge
+  → Revise if score is below 8
+  → Judge again
+  → Final production brief
+END
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The graph uses separate state fields for each specialist output. Warnings and timeline events use append reducers, so parallel workers can safely write events at the same time.
 
 ## 🛠️ Tech Stack
 
@@ -78,3 +87,39 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ![Agent Atelier screenshot 14](screenshots/a14.png)
 
 ![Agent Atelier screenshot 15](screenshots/a15.png)
+
+## ▶️ Run Locally
+
+Install dependencies:
+
+    npm install
+
+Create a file named .env.local in the project root and add your Gemini API key:
+
+    GEMINI_API_KEY=your_gemini_api_key_here
+
+Start the development server:
+
+    npm run dev
+
+Open the local address shown in the terminal.
+
+## ⚠️ Failure Handling
+
+Turn on **Simulate Producer failure** before running the crew. The Producer node throws a controlled error, the graph catches it, records a warning, uses a safe fallback production plan, and still completes the Judge and final brief.
+
+This demonstrates that one specialist failure does not need to crash the complete multi-agent workflow.
+
+## 🚀 Future Improvements
+
+- Stream each LangGraph node update live to the browser
+- Human approval before the revision round
+- Persistent run history with a hosted database
+- Tool-using Researcher agent
+- Image generation for moodboards and storyboards
+- Cost and latency tracking for every agent
+- Evaluation dataset for Judge scoring quality
+
+## 👩‍💻 Built By
+
+Built by Tanushka Kamle, an aspiring AI engineer and creative technologist from Indore, India.
