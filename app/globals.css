@@ -302,3 +302,5 @@ button {
     font-size: 0.78rem;
   }
 }
+body { background-color: #fff7ea !important; }
+.agent-card { background-color: #fffaf0 !important; color: #211a17 !important; }
