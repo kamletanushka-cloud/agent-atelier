@@ -1,5 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#fff7ea",
+};
 
 export const metadata: Metadata = {
   title: "Agent Atelier — One Brief. A Whole Creative Crew.",

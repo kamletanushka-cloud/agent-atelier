@@ -279,7 +279,7 @@ export default function Home() {
             Agent
             <span className="block italic text-[#722f37]">Atelier</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-[#75665d]">
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-[#5d4c43]">
             Give one creative brief to a LangGraph crew. A Planner assigns the work,
             four specialists run in parallel, and a Judge scores the result before
             requesting a revision if it is not production-ready.
@@ -301,15 +301,15 @@ export default function Home() {
           <div className="mt-8 grid max-w-2xl grid-cols-3 gap-3 text-center">
             <div className="paper-card px-3 py-4">
               <p className="serif text-3xl font-bold text-[#722f37]">6</p>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#75665d]">Agents</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#5d4c43]">Agents</p>
             </div>
             <div className="paper-card px-3 py-4">
               <p className="serif text-3xl font-bold text-[#722f37]">4</p>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#75665d]">Parallel</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#5d4c43]">Parallel</p>
             </div>
             <div className="paper-card px-3 py-4">
               <p className="serif text-3xl font-bold text-[#722f37]">8+</p>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#75665d]">Judge Pass</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#5d4c43]">Judge Pass</p>
             </div>
           </div>
         </div>
@@ -373,7 +373,7 @@ export default function Home() {
             />
             <span>
               <span className="block font-bold text-[#4b1f2a]">Simulate Producer failure</span>
-              <span className="mt-1 block text-sm leading-6 text-[#75665d]">
+              <span className="mt-1 block text-sm leading-6 text-[#5d4c43]">
                 The Producer will fail on purpose. LangGraph should catch it, use a safe
                 fallback, warn you, and still finish the brief.
               </span>
@@ -401,7 +401,7 @@ export default function Home() {
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="eyebrow">Visible LangGraph</p>
-            <h2 className="serif mt-1 text-4xl font-bold">Meet the crew</h2>
+            <h2 className="serif mt-1 text-4xl font-bold text-[#211a17]">Meet the crew</h2>
           </div>
           <p className="script text-3xl text-[#722f37]">
             planner → parallel desks → judge → revision loop
@@ -434,8 +434,8 @@ export default function Home() {
                   {agent.icon}
                 </div>
                 <h3 className="serif mt-5 text-2xl font-bold">{agent.name}</h3>
-                <p className="mt-1 text-sm leading-6 text-[#75665d]">{agent.role}</p>
-                <div className="mt-5 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#75665d]">
+                <p className="mt-1 text-sm leading-6 text-[#5d4c43]">{agent.role}</p>
+                <div className="mt-5 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#5d4c43]">
                   <span className={"status-dot " + status} />
                   {status === "idle"
                     ? "Waiting"
@@ -475,7 +475,7 @@ export default function Home() {
                       ? "One revision completed"
                       : "Approved without revision"}
                   </p>
-                  <p className="mt-2 text-sm leading-6 text-[#75665d]">
+                  <p className="mt-2 text-sm leading-6 text-[#5d4c43]">
                     Scores below 8 automatically return to the Creative Director
                     for one revision round.
                   </p>
@@ -577,7 +577,7 @@ export default function Home() {
           </div>
 
           {savedRuns.length === 0 ? (
-            <p className="mt-4 text-[#75665d]">
+            <p className="mt-4 text-[#5d4c43]">
               Your completed production briefs will appear here and stay saved in this browser.
             </p>
           ) : (
@@ -595,7 +595,7 @@ export default function Home() {
                   <span className="serif mt-2 block text-xl font-bold leading-snug">
                     {run.brief}
                   </span>
-                  <span className="mt-3 block text-sm text-[#75665d]">{run.createdAt}</span>
+                  <span className="mt-3 block text-sm text-[#5d4c43]">{run.createdAt}</span>
                 </button>
               ))}
             </div>
@@ -605,7 +605,7 @@ export default function Home() {
 
       <footer className="border-t border-[#ddcfba] px-5 py-8 text-center">
         <p className="script text-4xl text-[#722f37]">Agent Atelier</p>
-        <p className="mt-2 text-sm text-[#75665d]">
+        <p className="mt-2 text-sm text-[#5d4c43]">
           Built by Tanushka Kamle · LangGraph · Next.js · TypeScript · Gemini AI
         </p>
       </footer>
