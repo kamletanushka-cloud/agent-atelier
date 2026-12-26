@@ -304,3 +304,11 @@ button {
 }
 body { background-color: #fff7ea !important; }
 .agent-card { background-color: #fffaf0 !important; color: #211a17 !important; }
+
+@media (prefers-color-scheme: dark) {
+  body { background-color: #171210 !important; color: #fff7ea !important; }
+  .crew-head { background-color: #241a16 !important; color: #fff7ea !important; }
+  .crew-head h2, .crew-head p { color: #fff7ea !important; }
+  .agent-card { background-color: #241a16 !important; color: #fff7ea !important; }
+  .agent-card h3, .agent-card p { color: #fff7ea !important; }
+}

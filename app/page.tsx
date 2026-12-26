@@ -398,7 +398,7 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-10 md:px-8">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3 rounded-3xl bg-[#fff7ea] p-6 text-[#211a17]">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3 crew-head rounded-3xl bg-[#fff7ea] p-6 text-[#211a17]">
           <div>
             <p className="eyebrow">Visible LangGraph</p>
             <h2 className="serif mt-1 text-4xl font-bold text-[#211a17]">Meet the crew</h2>
