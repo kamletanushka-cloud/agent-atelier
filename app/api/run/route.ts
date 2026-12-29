@@ -3,6 +3,17 @@ import { NextRequest, NextResponse } from "next/server";
 import { Annotation, END, START, StateGraph } from "@langchain/langgraph";
 import { GoogleGenAI } from "@google/genai";
 
+// Simple in-memory rate limit (per instance): 20 req/min/IP. For production scale use Upstash/Vercel KV.
+const hits = new Map<string, number[]>();
+function rateLimited(req: Request): boolean {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const now = Date.now();
+  const arr = (hits.get(ip) || []).filter((t) => now - t < 60000);
+  arr.push(now); hits.set(ip, arr);
+  return arr.length > 20;
+}
+
+
 const AtelierState = Annotation.Root({
   brief: Annotation<string>(),
   format: Annotation<string>(),
@@ -313,6 +324,7 @@ const graph = new StateGraph(AtelierState)
   .compile();
 
 export async function POST(request: NextRequest) {
+  if (rateLimited(request)) return new Response(JSON.stringify({ error: "Too many requests. Slow down and try again in a minute." }), { status: 429, headers: { "Content-Type": "application/json" } });
   try {
     const body = await request.json();
     const brief = String(body.brief || "").trim();
