@@ -407,3 +407,6 @@ main section h2{font-family:"Playfair Display",serif;font-weight:500}
 .flip-face,.flip-face .leaf,.flip-shade{backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
 .flip-face{transform-style:preserve-3d}
 main>section:first-of-type h1::before{content:none}
+#commission input:not([type="checkbox"]),#commission textarea,#commission select{background:transparent!important;border:0!important;border-bottom:1px solid rgba(75,31,42,.35)!important;border-radius:0!important;padding:10px 2px!important;font-family:"Playfair Display",serif!important;font-size:1.05rem!important;color:#2a211c!important;box-shadow:none!important}
+#commission input:focus,#commission textarea:focus{outline:none!important;border-bottom:1px solid #722f37!important}
+#commission label:has(input[type="checkbox"]){background:transparent!important;border:0!important;box-shadow:none!important;padding-left:0!important}
