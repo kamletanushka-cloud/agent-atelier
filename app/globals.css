@@ -351,3 +351,17 @@ section:has(.edge-flow) h2,#runs h2{color:var(--cream)}
 footer{background:var(--navy);color:rgba(244,234,216,.7)}
 @media(max-width:640px){.spread{width:94vw;height:52svh;top:56%}.leaf{padding:20px 16px}.leaf-does{font-size:.98rem}}
 @media(prefers-reduced-motion:reduce){.spread{transition:none}html{scroll-behavior:auto}}
+html,body{overflow-x:clip}
+header{position:absolute!important;top:0;left:0;right:0;z-index:60;display:flex!important;flex-direction:column;align-items:center;gap:2px;padding:26px 16px 0!important;background:transparent!important;border:0!important;text-align:center}
+header nav,header a[href="#commission"]{display:none!important}
+header .display-font{font-size:clamp(2rem,6vw,3.4rem)!important;color:#f4ead8!important}
+header::after{content:"6 Pages";font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(244,234,216,.55)}
+.leaf{background-color:#f6ecd7!important;background-image:linear-gradient(105deg,#fdf6e7,#f3e7cf 55%,#ecdcc0)!important;color:#2a211c!important}
+.leaf-right{background-image:linear-gradient(255deg,#fdf6e7,#f1e3c8 60%,#e9d6b8)!important}
+main>section:first-of-type{background:linear-gradient(160deg,#5c2434,#4b1f2a 55%,#38141f)!important;border-radius:28px 28px 0 0;color:#f4ead8}
+main>section:first-of-type h1,main>section:first-of-type h2{color:#f4ead8!important}
+main>section:first-of-type p{color:rgba(244,234,216,.85)}
+main>section:first-of-type .paper-card p,main>section:first-of-type .paper-card h2{color:#2a211c!important}
+#commission{background:#fbf3e2!important}
+main section h2{color:#f4ead8}
+main .paper-card h2{color:#2a211c}
