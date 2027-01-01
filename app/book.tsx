@@ -18,11 +18,11 @@ const[pos,setPos]=useState(0);
 const clamp=(v:number)=>Math.min(5,Math.max(0,v));
 const scrollPos=()=>{const el=outer.current;if(!el)return 0;const total=el.offsetHeight-window.innerHeight;return total>0?clamp((-el.getBoundingClientRect().top/total)*5):0;};
 const syncScroll=(i:number)=>{const el=outer.current;if(!el)return;const total=el.offsetHeight-window.innerHeight;window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+(total*i)/5,behavior:"instant" as ScrollBehavior});};
-const animateTo=(i:number)=>{cancelAnimationFrame(tween.current);const from=target.current;const start=performance.now();const dur=950;const step=(now:number)=>{const t=Math.min(1,(now-start)/dur);const e=1-Math.pow(1-t,4);target.current=from+(i-from)*e;if(t<1)tween.current=requestAnimationFrame(step);else syncScroll(i);};tween.current=requestAnimationFrame(step);};
+const animateTo=(i:number)=>{cancelAnimationFrame(tween.current);const from=target.current;const start=performance.now();const dur=950;const step=(now:number)=>{const t=Math.min(1,(now-start)/dur);const e=1-Math.pow(1-t,4);target.current=from+(i-from)*e;if(t<1)tween.current=requestAnimationFrame(step);else{target.current=i;syncScroll(i);}};tween.current=requestAnimationFrame(step);};
 useEffect(()=>{
 const onScroll=()=>{if(!drag.current)target.current=scrollPos();};
 onScroll();target.current=scrollPos();shown.current=target.current;setPos(shown.current);
-const loop=()=>{const d=target.current-shown.current;if(Math.abs(d)>0.0004){shown.current+=d*0.14;setPos(shown.current);}raf.current=requestAnimationFrame(loop);};
+const loop=()=>{const d=target.current-shown.current;if(Math.abs(d)<0.003){if(shown.current!==target.current){shown.current=target.current;setPos(shown.current);}}else{shown.current+=d*0.16;setPos(shown.current);}raf.current=requestAnimationFrame(loop);};
 raf.current=requestAnimationFrame(loop);
 window.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("resize",onScroll);
 return()=>{cancelAnimationFrame(raf.current);cancelAnimationFrame(tween.current);window.removeEventListener("scroll",onScroll);window.removeEventListener("resize",onScroll);};},[]);
