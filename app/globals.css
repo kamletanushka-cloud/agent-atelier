@@ -445,3 +445,6 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
 a,button,.chip{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='8' fill='none' stroke='%23722f37'/%3E%3Ccircle cx='11' cy='11' r='1.6' fill='%23722f37'/%3E%3C/svg%3E") 11 11,pointer}
 .book-controls button{transition:transform .4s cubic-bezier(.22,.61,.21,1),border-color .4s,color .4s}
 .book-controls button:hover{transform:scale(1.12);border-color:#b08d57;color:#e8c7c0}
+main>section:first-of-type .paper-card{background:#fbf3e2!important;border-radius:3px!important;box-shadow:24px 24px 0 rgba(0,0,0,.28),0 40px 80px rgba(0,0,0,.45)!important;transform:rotate(-.4deg)}
+section:has(.edge-flow)>div{background:transparent!important;border-radius:0!important;box-shadow:none!important}
+section:has(.edge-flow) h2::before,#runs h2::before{color:rgba(244,234,216,.16);-webkit-text-stroke:0}
