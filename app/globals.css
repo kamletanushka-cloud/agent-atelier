@@ -448,3 +448,6 @@ a,button,.chip{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 main>section:first-of-type .paper-card{background:#fbf3e2!important;border-radius:3px!important;box-shadow:24px 24px 0 rgba(0,0,0,.28),0 40px 80px rgba(0,0,0,.45)!important;transform:rotate(-.4deg)}
 section:has(.edge-flow)>div{background:transparent!important;border-radius:0!important;box-shadow:none!important}
 section:has(.edge-flow) h2::before,#runs h2::before{color:rgba(244,234,216,.16);-webkit-text-stroke:0}
+section:has(.edge-flow) div{background:transparent!important;border-radius:0!important;box-shadow:none!important}
+section:has(.edge-flow)::before{content:"02";position:absolute;top:4vh;right:4vw;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(5rem,18vw,10rem);line-height:1;color:rgba(244,234,216,.13);pointer-events:none}
+#runs::after{content:"03";position:absolute;top:2vh;left:3vw;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(4rem,14vw,8rem);line-height:1;color:rgba(244,234,216,.11);pointer-events:none}
