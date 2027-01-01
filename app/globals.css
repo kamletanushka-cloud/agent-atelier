@@ -404,3 +404,6 @@ main>section:first-of-type h1::before{content:"Welcome to";display:block;font-st
 section:has(.edge-flow) .paper-card,#runs .paper-card{background:transparent!important;border:0!important;border-top:1px solid rgba(244,234,216,.18)!important;border-radius:0!important;box-shadow:none!important}
 .agent-card{background:transparent!important;border:1px solid rgba(244,234,216,.16)!important;border-radius:2px!important;box-shadow:none!important}
 main section h2{font-family:"Playfair Display",serif;font-weight:500}
+.flip-face,.flip-face .leaf,.flip-shade{backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
+.flip-face{transform-style:preserve-3d}
+main>section:first-of-type h1::before{content:none}
