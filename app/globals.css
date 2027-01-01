@@ -365,3 +365,9 @@ main>section:first-of-type .paper-card p,main>section:first-of-type .paper-card 
 #commission{background:#fbf3e2!important}
 main section h2{color:#f4ead8}
 main .paper-card h2{color:#2a211c}
+:root{color-scheme:only light}
+header *{color:#f4ead8!important}
+header span:last-of-type{font-family:"Playfair Display",Georgia,serif;font-size:clamp(2.1rem,7vw,3.6rem);font-weight:600;line-height:1.05}
+main>div{display:none!important}
+main section>p,main section>div>p{color:rgba(244,234,216,.8)}
+main section .paper-card p{color:#5b4a42}
