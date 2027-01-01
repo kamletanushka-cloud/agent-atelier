@@ -466,3 +466,7 @@ main>section:first-of-type p{margin-left:0}
 .agent-card:nth-of-type(even){margin-left:0}
 }
 @media(max-width:899px){main>section:first-of-type .paper-card{margin-right:8px;max-width:calc(100% - 8px)}}
+
+@media(min-width:900px){main>section:first-of-type{display:grid!important;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)!important;gap:clamp(40px,5vw,80px)!important;align-items:center;max-width:1280px;margin-left:auto;margin-right:auto}main>section:first-of-type>div{display:block!important}main>section:first-of-type>*{max-width:none;margin-left:0!important;margin-right:0!important;width:auto;min-width:0}main>section:first-of-type .paper-card{width:100%;max-width:580px;margin-left:auto!important;margin-right:12px!important}}
+section:has(.edge-flow)>*,#runs>*{background:transparent!important;border-radius:0!important;box-shadow:none!important}
+section:has(.edge-flow) h2,#runs h2{color:#f4ead8!important}
