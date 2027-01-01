@@ -452,3 +452,17 @@ section:has(.edge-flow) div{background:transparent!important;border-radius:0!imp
 section:has(.edge-flow)::before{content:"02";position:absolute;top:4vh;right:4vw;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(5rem,18vw,10rem);line-height:1;color:rgba(244,234,216,.13);pointer-events:none}
 #runs::after{content:"03";position:absolute;top:2vh;left:3vw;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(4rem,14vw,8rem);line-height:1;color:rgba(244,234,216,.11);pointer-events:none}
 section:has(.edge-flow){background:#0b1026!important}
+/* Balanced centered layout, no cutoff */
+html,body{overflow-x:hidden!important;max-width:100%}
+main{overflow-x:clip}
+main>section{overflow:hidden;padding-left:clamp(20px,5vw,72px)!important;padding-right:clamp(20px,5vw,72px)!important}
+main>section>*{max-width:1180px;margin-left:auto!important;margin-right:auto!important;width:100%}
+main>section:first-of-type h1{margin-left:0}
+main>section:first-of-type p{margin-left:0}
+main>section:first-of-type .paper-card{max-width:560px;margin-left:auto;margin-right:12px;transform:rotate(-.4deg)}
+@media(min-width:900px){
+main>section:first-of-type>div{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;gap:clamp(40px,6vw,88px)!important;align-items:center}
+main>section:first-of-type p{margin-left:0}
+.agent-card:nth-of-type(even){margin-left:0}
+}
+@media(max-width:899px){main>section:first-of-type .paper-card{margin-right:8px;max-width:calc(100% - 8px)}}
