@@ -312,3 +312,42 @@ body { background-color: #fff7ea !important; }
   .agent-card { background-color: #241a16 !important; color: #fff7ea !important; }
   .agent-card h3, .agent-card p { color: #fff7ea !important; }
 }
+/* Journal book exterior */
+:root{color-scheme:dark;--navy:#0b1026;--navy2:#111936;--cream:#f4ead8}
+body{background:var(--navy);color:var(--cream);position:relative}
+.atelier-bg{background:var(--navy)!important;background-image:none!important;color:var(--cream)}
+main>header{position:absolute;top:0;left:0;right:0;z-index:60;display:flex;flex-direction:column;align-items:center;gap:2px;padding:26px 16px 0;background:transparent;border:0;text-align:center}
+main>header nav,main>header a[href="#commission"]{display:none!important}
+main>header .display-font{font-family:"Playfair Display",Georgia,serif;font-size:clamp(2rem,6vw,3.4rem);font-weight:600;letter-spacing:.01em;color:var(--cream)}
+main>header::after{content:"6 Pages";font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(244,234,216,.55)}
+.book-outer{height:340vh;background:radial-gradient(120% 90% at 50% 0%,var(--navy2) 0%,var(--navy) 62%)}
+.book-sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.book-stage{flex:1;position:relative;perspective:1600px;touch-action:pan-y;cursor:grab}
+.spread{position:absolute;left:50%;top:55%;width:min(880px,88vw);height:min(540px,56svh);display:flex;transform-style:preserve-3d;transition:transform .16s linear,opacity .16s linear;will-change:transform}
+.leaf{flex:1;position:relative;padding:clamp(20px,4vw,44px);color:#2a211c;background:linear-gradient(105deg,#fbf3e2,#f3e7cf 55%,#ecdcc0);box-shadow:0 30px 60px rgba(0,0,0,.5);overflow:hidden}
+.leaf::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(114,47,55,.07) 27px 28px);pointer-events:none}
+.leaf-left{border-radius:8px 2px 2px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.leaf-right{border-radius:2px 8px 8px 2px;display:flex;flex-direction:column;justify-content:center;gap:26px;background:linear-gradient(255deg,#fbf3e2,#f1e3c8 60%,#e9d6b8)}
+.spine{position:absolute;left:50%;top:0;bottom:0;width:34px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(60,35,25,.28),rgba(60,35,25,.42),rgba(60,35,25,.28),transparent);pointer-events:none}
+.leaf-no{position:absolute;top:16px;left:20px;font-family:"Playfair Display",serif;font-size:.95rem;color:#8a6d4f}
+.leaf-no-r{left:auto;right:20px}
+.leaf-mark{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(2.2rem,7vw,4rem);color:#722f37;line-height:1}
+.leaf-name{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.5rem,4.6vw,2.6rem);font-weight:600;margin:0}
+.leaf-role{margin:0;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:#8a6d4f}
+.leaf-status{margin-top:8px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(114,47,55,.4);color:#722f37;border-radius:999px;padding:4px 12px}
+.leaf-does{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.02rem,2.6vw,1.35rem);line-height:1.55;margin:0}
+.leaf-delivers{margin:0;font-size:.95rem;color:#4b1f2a}
+.leaf-delivers span{display:block;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:#8a6d4f;margin-bottom:5px}
+.book-controls{display:flex;align-items:center;justify-content:center;gap:18px;padding:0 0 34px}
+.book-controls button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(244,234,216,.35);background:rgba(255,255,255,.05);color:var(--cream);font-size:1.4rem;line-height:1;cursor:pointer;backdrop-filter:blur(4px)}
+.book-controls button:hover{background:rgba(255,255,255,.14)}
+.book-count{font-size:.8rem;letter-spacing:.24em;color:rgba(244,234,216,.65);min-width:52px;text-align:center}
+#crew{display:none!important}
+#commission{background:linear-gradient(160deg,#5c2434,#4b1f2a 55%,#38141f);border-radius:28px 28px 0 0}
+#commission h1,#commission h2{color:var(--cream)}
+#commission .paper-card{background:#fbf3e2;color:#2a211c}
+section:has(.edge-flow),#runs{background:var(--navy)}
+section:has(.edge-flow) h2,#runs h2{color:var(--cream)}
+footer{background:var(--navy);color:rgba(244,234,216,.7)}
+@media(max-width:640px){.spread{width:94vw;height:52svh;top:56%}.leaf{padding:20px 16px}.leaf-does{font-size:.98rem}}
+@media(prefers-reduced-motion:reduce){.spread{transition:none}html{scroll-behavior:auto}}
