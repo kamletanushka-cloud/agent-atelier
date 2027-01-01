@@ -8,17 +8,42 @@ const PAGES=[
 {key:"producer",name:"The Producer",role:"Schedule & delivery",does:"Turns the plan into a schedule: what gets made, in what order, and what ships when.",delivers:"A production plan",mark:"V"},
 {key:"judge",name:"The Judge",role:"Quality & verdict",does:"Reviews the whole piece against your brief and sends it back for revision until it earns its place.",delivers:"The final verdict",mark:"VI"}];
 const paper={background:"linear-gradient(105deg,#fdf6e7,#f3e7cf 55%,#ecdcc0)",color:"#2a211c"} as const;
+type Page=typeof PAGES[number];
+function Left({a,i,st}:{a:Page;i:number;st:string}){return(<div className="leaf leaf-left" style={paper}><span className="leaf-no">{i+1}</span><span className="leaf-mark">{a.mark}</span><h2 className="leaf-name">{a.name}</h2><p className="leaf-role">{a.role}</p><span className={`leaf-status st-${st}`}>{st}</span></div>);}
+function Right({a,i}:{a:Page;i:number}){return(<div className="leaf leaf-right" style={paper}><p className="leaf-does">{a.does}</p><p className="leaf-delivers"><span>Delivers</span>{a.delivers}</p><span className="leaf-no leaf-no-r">{i+1}</span></div>);}
 export default function Book({statusFor}:{statusFor?:(k:string)=>string}){
-const outer=useRef<HTMLElement|null>(null);const[pos,setPos]=useState(0);const drag=useRef<{x:number}|null>(null);
-useEffect(()=>{const onScroll=()=>{const el=outer.current;if(!el)return;const total=el.offsetHeight-window.innerHeight;const p=total>0?Math.min(1,Math.max(0,-el.getBoundingClientRect().top/total)):0;setPos(p*(PAGES.length-1));};onScroll();window.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("resize",onScroll);return()=>{window.removeEventListener("scroll",onScroll);window.removeEventListener("resize",onScroll);};},[]);
-const goTo=(i:number)=>{const el=outer.current;if(!el)return;const total=el.offsetHeight-window.innerHeight;window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+(total*i)/(PAGES.length-1),behavior:"smooth"});};
-const active=Math.round(pos);
+const outer=useRef<HTMLElement|null>(null);
+const target=useRef(0);const shown=useRef(0);const raf=useRef(0);const drag=useRef<{x:number;pos:number;moved:boolean}|null>(null);const tween=useRef(0);
+const[pos,setPos]=useState(0);
+const clamp=(v:number)=>Math.min(5,Math.max(0,v));
+const scrollPos=()=>{const el=outer.current;if(!el)return 0;const total=el.offsetHeight-window.innerHeight;return total>0?clamp((-el.getBoundingClientRect().top/total)*5):0;};
+const syncScroll=(i:number)=>{const el=outer.current;if(!el)return;const total=el.offsetHeight-window.innerHeight;window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+(total*i)/5,behavior:"instant" as ScrollBehavior});};
+const animateTo=(i:number)=>{cancelAnimationFrame(tween.current);const from=target.current;const start=performance.now();const dur=950;const step=(now:number)=>{const t=Math.min(1,(now-start)/dur);const e=1-Math.pow(1-t,4);target.current=from+(i-from)*e;if(t<1)tween.current=requestAnimationFrame(step);else syncScroll(i);};tween.current=requestAnimationFrame(step);};
+useEffect(()=>{
+const onScroll=()=>{if(!drag.current)target.current=scrollPos();};
+onScroll();target.current=scrollPos();shown.current=target.current;setPos(shown.current);
+const loop=()=>{const d=target.current-shown.current;if(Math.abs(d)>0.0004){shown.current+=d*0.14;setPos(shown.current);}raf.current=requestAnimationFrame(loop);};
+raf.current=requestAnimationFrame(loop);
+window.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("resize",onScroll);
+return()=>{cancelAnimationFrame(raf.current);cancelAnimationFrame(tween.current);window.removeEventListener("scroll",onScroll);window.removeEventListener("resize",onScroll);};},[]);
+const active=Math.round(pos);const base=Math.min(4,Math.floor(pos));const frac=pos>=5?0:pos-base;const turning=frac>0.001&&pos<5;
+const st=(a:Page)=>statusFor?statusFor(a.key):"idle";
+const peek=(idx:number,side:number)=>{if(idx<0||idx>5)return null;const a=PAGES[idx];return(<article key={a.key} className="spread spread-peek" onClick={()=>animateTo(idx)} style={{transform:`translate(-50%,-50%) translateX(${side*64}%) rotateY(${side*-38}deg) scale(.93)`,zIndex:5,opacity:.92}}><Left a={a} i={idx} st={st(a)}/><Right a={a} i={idx}/><span className="spine"/></article>);};
 return(<section ref={outer} className="book-outer" aria-label="The crew, page by page"><div className="book-sticky">
-<div className="book-stage" onPointerDown={(e)=>{drag.current={x:e.clientX};}} onPointerUp={(e)=>{if(!drag.current)return;const dx=e.clientX-drag.current.x;if(Math.abs(dx)>40)goTo(Math.min(5,Math.max(0,active+(dx<0?1:-1))));drag.current=null;}}>
-{PAGES.map((a,i)=>{const off=i-pos;const abs=Math.abs(off);const st=statusFor?statusFor(a.key):"idle";return(
-<article key={a.key} className="spread" onClick={()=>{if(i!==active)goTo(i);}} style={{transform:`translate(-50%,-50%) translateX(${off*58}%) rotateY(${off*-34}deg) scale(${1-Math.min(abs,2)*0.07})`,zIndex:20-Math.round(abs*2),opacity:abs>2.2?0:1,pointerEvents:abs>1.6?"none":"auto"}}>
-<div className="leaf leaf-left" style={paper}><span className="leaf-no">{i+1}</span><span className="leaf-mark">{a.mark}</span><h2 className="leaf-name">{a.name}</h2><p className="leaf-role">{a.role}</p><span className={`leaf-status st-${st}`}>{st}</span></div>
-<div className="leaf leaf-right" style={paper}><p className="leaf-does">{a.does}</p><p className="leaf-delivers"><span>Delivers</span>{a.delivers}</p><span className="leaf-no leaf-no-r">{i+1}</span></div><span className="spine"/></article>);})}
+<div className="book-stage"
+onPointerDown={(e)=>{drag.current={x:e.clientX,pos:target.current,moved:false};}}
+onPointerMove={(e)=>{if(!drag.current)return;const dx=e.clientX-drag.current.x;if(Math.abs(dx)>6)drag.current.moved=true;target.current=clamp(drag.current.pos-dx/Math.max(320,window.innerWidth)*1.35);}}
+onPointerUp={(e)=>{if(!drag.current)return;const wasDrag=drag.current.moved;drag.current=null;if(wasDrag)animateTo(Math.round(target.current));else{const r=(e.currentTarget as HTMLDivElement).getBoundingClientRect();const side=e.clientX-r.left>r.width/2?1:-1;animateTo(clamp(active+side));}}}>
+{peek(base-1,-1)}{peek(turning?base+2:base+1,1)}
+<article className="spread spread-main" style={{transform:"translate(-50%,-50%)",zIndex:10}}>
+<Left a={PAGES[base]} i={base} st={st(PAGES[base])}/>
+<Right a={PAGES[turning?base+1:base]} i={turning?base+1:base}/>
+<span className="spine"/>
+{turning&&(<div className="flip-leaf" style={{transform:`rotateY(${-180*frac}deg)`}}>
+<div className="flip-face flip-front"><Right a={PAGES[base]} i={base}/><span className="flip-shade" style={{opacity:Math.sin(Math.PI*frac)*0.38}}/></div>
+<div className="flip-face flip-back"><Left a={PAGES[base+1]} i={base+1} st={st(PAGES[base+1])}/><span className="flip-shade" style={{opacity:Math.sin(Math.PI*frac)*0.38}}/></div>
+</div>)}
+</article>
 </div>
-<div className="book-controls"><button type="button" aria-label="Previous page" onClick={()=>goTo(Math.max(0,active-1))}>‹</button><span className="book-count">{active+1} / 6</span><button type="button" aria-label="Next page" onClick={()=>goTo(Math.min(5,active+1))}>›</button></div>
+<div className="book-controls"><button type="button" aria-label="Previous page" onClick={()=>animateTo(clamp(active-1))}>‹</button><span className="book-count">{active+1} / 6</span><button type="button" aria-label="Next page" onClick={()=>animateTo(clamp(active+1))}>›</button></div>
 </div></section>);}
